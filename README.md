@@ -4,7 +4,7 @@
 
 **AI Systems, GPU Inference & Enterprise Backend Engineer**
 
-Building hardware-agnostic GPU inference runtimes in **Rust + WGSL (`wgpu`)**, autonomous **Multi-Agent AI** orchestration, and scalable **FastAPI / Cloud-Native** backend architectures.
+Building hardware-agnostic GPU inference runtimes in **Rust + WGSL (`wgpu`)**, autonomous **Multi-Agent AI** orchestration, and scalable **FastAPI / Spring Boot / Cloud-Native** backend architectures.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/priyanshu-aggarwal-72063124a/)
 [![GitHub](https://img.shields.io/badge/GitHub-Priyanshu--Aggarwal8-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Priyanshu-Aggarwal8)
@@ -19,14 +19,14 @@ Building hardware-agnostic GPU inference runtimes in **Rust + WGSL (`wgpu`)**, a
 
 - **Hardware-Agnostic GPU Compute (`EmbedRoute`):** Writing zero-CUDA Transformer inference, `GQA`, `PagedAttention`, group-wise `INT4`/`INT8` quantization, and semantic routing engines in **Rust + WGSL (`Vulkan` / `Metal` / `DX12`)**.
 - **AI & Integration Engineering at Infosys:** Designing production-grade **Agentic AI** automation platforms using **Google ADK, Python, FastAPI, AsyncIO**, and custom tool-calling workflows.
-- **Multi-Agent & RAG Systems:** Architecting hierarchical **Planner, Executor, Verifier & Retrieval** agent pipelines paired with semantic caching and low-latency vector retrieval.
+- **Autonomous Generative AI & Multi-Agent Systems:** Architecting hierarchical **Planner, Executor, Verifier & Retrieval** agent workflows paired with vector RAG, MCP integration, and Redis caching.
 - **Enterprise Cloud & Integration:** Shipping containerized services across **AWS, Azure, Docker, Kubernetes, Helm**, and **SAP CPI** enterprise workflows.
 
 ---
 
-## Featured Open-Source & Engineering Projects
+## Featured Open-Source Projects
 
-### [EmbedRoute (`v3.0.0`)](https://github.com/Priyanshu-Aggarwal8/EmbedRoute) — Hardware-Agnostic GPU Transformer Inference & Semantic Routing Server
+### 1. [EmbedRoute (`v3.0.0`)](https://github.com/Priyanshu-Aggarwal8/EmbedRoute) — Hardware-Agnostic GPU Transformer Inference & Semantic Routing Server
 > Pure **Rust + WGSL (`wgpu`)** inference gateway targeting NVIDIA, AMD, Apple Silicon, Intel, DX12, and CPU Lavapipe Vulkan without CUDA lock-in or Python runtimes.
 
 - Built `25` cross-compiled **WGSL compute shaders** validated via `naga` across **SPIR-V, MSL, and HLSL** with strict CPU differential parity (`<= 1e-4` `f32` tolerance).
@@ -34,18 +34,24 @@ Building hardware-agnostic GPU inference runtimes in **Rust + WGSL (`wgpu`)**, a
 - Exposed OpenAI-compatible HTTP (`axum`: `/v1/embeddings`, `/v1/rerank`, `/v1/route`, `/v1/chat/completions` SSE, hot `/v1/models/load`) + HTTP/2 gRPC (`tonic`: binary Protobuf & streaming `EmbedStream`) with Prometheus metrics and async **OTLP** tracing.
 - Verified `31.8x` speedup (`17.53 ms` vs `556.57 ms` CPU on `768`-dim `6L` `I8Packed`), `6.82x` faster lookup via spherical K-Means `IVF` (`4,096` utterances), and automated cross-platform GitHub Release binaries (Linux/macOS/Windows).
 
-### Mnemos — Multi-Agent Enterprise AI Orchestration Platform
-- Distributed workflow execution built with **Google ADK, Python AsyncIO, and FastAPI**.
-- Hierarchical **Planner, Executor, Verifier & Retrieval** agents backed by hybrid RAG pipelines, contextual memory, and Redis semantic caching.
+### 2. [Builder 3D](https://github.com/Priyanshu-Aggarwal8/Builder3D) — Generative AI BIM & Architectural Engineering Platform
+> Autonomous OpenBIM architectural studio rendering real-time Three.js LOD 100–500 models with non-destructive conversational mutations.
 
-### [Industrial IQ](https://github.com/Priyanshu-Aggarwal8/industrial-iq) — Dealership Performance Intelligence & Analytics Platform
-- Full-stack operational analytics platform engineered with **TypeScript** for structured KPI visibility and business decision support.
+- Engineered a **Principal AI Architect Meta-Agent** (`Python / FastAPI / Google Gemini`) driving incremental OpenBIM state-graph mutations without resetting prior structural design context.
+- Built an interactive **React + TypeScript + Three.js** 3D canvas supporting PBR materials, procedural 2BHK/3BHK suite zoning, MEP engineering layers (LOD 500), orbital drone tours, and ISO `IFC4` / `OBJ` / JSON export.
 
-### FoodVision — Vision Transformer Image Classification
-- PyTorch + Vision Transformer (**ViT**) computer vision pipeline reaching **96% classification accuracy** with Hugging Face model tooling.
+### 3. [Enterprise AI Agent Platform](https://github.com/Priyanshu-Aggarwal8/enterprise-ai) — Multi-Agent Workspace, RAG & MCP Server Hub
+> Full-stack enterprise agentic orchestration platform pairing an Angular 17 UI with FastAPI, PostgreSQL/pgvector, Redis, and Docker/Kubernetes tooling.
 
-### Smart Task Automation
-- Asynchronous microservices using **Spring Boot & RabbitMQ** integrated with Hugging Face NLP pipelines for automated scheduling.
+- Built extensible AI agent orchestration supporting custom sandboxed tools, document vector indexing & RAG search, real-time WebSocket agent chat, RBAC security, and **Model Context Protocol (MCP)** integration.
+
+### 4. [JarvisScheduler](https://github.com/Priyanshu-Aggarwal8/JarvisScheduler) — NLP Task Automation & Distributed Reminder Engine
+> Intelligent asynchronous scheduling backend built with Java 17, Spring Boot, Quartz Scheduler, RabbitMQ, MySQL, and HuggingFace NLP.
+
+- Parses natural-language task dates into durable Quartz schedules backed by RabbitMQ event queues and HuggingFace AI productivity tips.
+
+### 5. [InfluencerAI](https://github.com/Priyanshu-Aggarwal8/InfluencerAI) — AI Creator-Brand Matching & Campaign SaaS
+> Creator marketplace built with React, TypeScript, Supabase, and Google AI Studio featuring tag-based creator matching, contract automation, and campaign workflows.
 
 ---
 
@@ -54,9 +60,9 @@ Building hardware-agnostic GPU inference runtimes in **Rust + WGSL (`wgpu`)**, a
 | Domain | Technologies |
 | --- | --- |
 | **Systems & GPU Compute** | Rust, `wgpu`, WGSL (`Vulkan` / `Metal` / `DX12`), `naga`, `Safetensors`, `PagedAttention`, `INT4`/`INT8` Quantization |
-| **AI & Agentic Frameworks** | Google ADK, PyTorch, LangChain, Multi-Agent Systems, Hybrid RAG, Hugging Face |
-| **Backend & APIs** | Python, FastAPI, AsyncIO, Django, Axum, Tonic (gRPC / Protobuf), Spring Boot, TypeScript, C++, SQL |
-| **Cloud, Data & Integration** | AWS, Azure (ADF), Docker, Kubernetes, Helm, Redis, PostgreSQL, MySQL, MongoDB, RabbitMQ, SAP CPI |
+| **AI & Agentic Frameworks** | Google ADK, PyTorch, Hugging Face, Multi-Agent Systems, Hybrid RAG, Model Context Protocol (MCP) |
+| **Backend & Frontend** | Python, FastAPI, AsyncIO, Django, Axum, Tonic (gRPC / Protobuf), Java, Spring Boot, Angular, React, TypeScript, Three.js |
+| **Cloud, Data & Integration** | AWS, Azure (ADF), Docker, Kubernetes, Helm, Redis, PostgreSQL (`pgvector`), MySQL, Supabase, RabbitMQ, Quartz, SAP CPI |
 
 ---
 
@@ -64,7 +70,7 @@ Building hardware-agnostic GPU inference runtimes in **Rust + WGSL (`wgpu`)**, a
 
 ### Infosys — Digital Specialist Engineer (AI & Integration) *(Aug 2025 – Present | Hyderabad, India)*
 - Engineered an AI automation platform for **SAP CPI iFlow and workflow creation**, cutting development and configuration effort by **50%**.
-- Architected production **Agentic AI** services using Google ADK, FastAPI, AsyncIO, Clean Architecture, Redis caching, and PostgreSQL.
+- Architected production **Agentic AI** services (`Mnemos` pattern) using Google ADK, FastAPI, AsyncIO, Clean Architecture, Redis caching, and PostgreSQL.
 - Built CI/CD pipelines, telemetry/observability layers, and Kubernetes/AWS deployment workflows.
 
 ### AiRo Digital Labs — Data Engineer Intern *(Oct 2024 – Mar 2025 | Gurugram, India)*
