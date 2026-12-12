@@ -1,159 +1,75 @@
-# 👋 Hi there, I'm Priyanshu Aggarwal!
+<div align="center">
 
-I'm an **AI & Backend Engineer** specializing in building **enterprise Agentic AI systems, scalable backend services, and cloud-native applications**. My work spans **Multi-Agent Systems, LLM orchestration, RESTful microservices, RAG, enterprise integrations, and cloud infrastructure**.
+# Hi, I'm Priyanshu Aggarwal
 
-Currently, I'm working at **Infosys** as a **Digital Specialist Engineer**, where I build production-grade AI systems that automate complex enterprise workflows using **Google ADK, Python, FastAPI, AsyncIO, and LLM-powered agents**.
+**AI Systems, GPU Inference & Enterprise Backend Engineer**
 
----
+Building hardware-agnostic GPU inference runtimes in **Rust + WGSL (`wgpu`)**, autonomous **Multi-Agent AI** orchestration, and scalable **FastAPI / Cloud-Native** backend architectures.
 
-## 🚀 What I’m Working On
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/priyanshu-aggarwal-72063124a/)
+[![GitHub](https://img.shields.io/badge/GitHub-Priyanshu--Aggarwal8-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Priyanshu-Aggarwal8)
+[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/priyanshu_aggarwal8/)
+[![Flagship](https://img.shields.io/badge/EmbedRoute-v3.0.0-blue?style=for-the-badge)](https://github.com/Priyanshu-Aggarwal8/EmbedRoute)
 
-- 💼 **AI & Integration Engineering at Infosys**: Building enterprise-grade Agentic AI systems and automation platforms for complex integration workflows.
-- 🤖 **Multi-Agent AI Systems**: Designing hierarchical agent architectures involving **Planner, Executor, Verifier, and Retrieval agents** for autonomous workflow execution.
-- 🧠 **LLM & RAG Applications**: Building hybrid RAG pipelines with vector databases, contextual memory, and Redis-powered semantic retrieval.
-- ⚙️ **Enterprise Backend Systems**: Developing scalable RESTful APIs using **FastAPI, Django, AsyncIO, PostgreSQL, and Redis** with a focus on Clean Architecture.
-- ☁️ **Cloud & DevOps**: Working with **AWS, Azure, Docker, Kubernetes, Helm, and CI/CD pipelines** to deploy and operate production systems.
-- 🔗 **Enterprise Integration**: Automating SAP CPI iFlows and workflows using AI-driven orchestration, message mapping, and enterprise integration patterns.
+</div>
 
 ---
 
-## 🛠️ Technologies & Skills
+## What I'm Building
 
-### Languages & Backend
-
-- **Python** – AI systems, backend development, FastAPI & AsyncIO
-- **C++** – Object-Oriented Programming & problem solving
-- **SQL** – Database design, query optimization & data processing
-- **TypeScript & C#** – Application development
-- **Django & FastAPI** – RESTful backend services and APIs
-
-### 🤖 AI & Agentic Systems
-
-- **Google ADK** – Multi-agent orchestration & enterprise AI
-- **Large Language Models (LLMs)** – Building AI-powered workflows
-- **Multi-Agent Systems** – Planner, Executor, Verifier & Retrieval architectures
-- **LangChain & RAG** – Retrieval-augmented generation pipelines
-- **Prompt Engineering**
-- **PyTorch** – Deep learning & computer vision
-- **Conversational AI**
-
-### ☁️ Cloud, DevOps & Data
-
-- **AWS & Azure**
-- **Docker & Kubernetes**
-- **Helm & CI/CD Pipelines**
-- **Azure Data Factory**
-- **Redis**
-- **PostgreSQL & MySQL**
-- **MongoDB**
-- **RabbitMQ**
-- **Power BI**
-
-### 🔗 Enterprise Integration
-
-- **SAP CPI (Cloud Platform Integration)**
-- **Automated iFlow & Workflow Creation**
-- **Message Mapping**
-- **Groovy Scripting**
-- **Enterprise Integration Patterns (EIP)**
+- **Hardware-Agnostic GPU Compute (`EmbedRoute`):** Writing zero-CUDA Transformer inference, `GQA`, `PagedAttention`, group-wise `INT4`/`INT8` quantization, and semantic routing engines in **Rust + WGSL (`Vulkan` / `Metal` / `DX12`)**.
+- **AI & Integration Engineering at Infosys:** Designing production-grade **Agentic AI** automation platforms using **Google ADK, Python, FastAPI, AsyncIO**, and custom tool-calling workflows.
+- **Multi-Agent & RAG Systems:** Architecting hierarchical **Planner, Executor, Verifier & Retrieval** agent pipelines paired with semantic caching and low-latency vector retrieval.
+- **Enterprise Cloud & Integration:** Shipping containerized services across **AWS, Azure, Docker, Kubernetes, Helm**, and **SAP CPI** enterprise workflows.
 
 ---
 
-## 💼 Professional Experience
+## Featured Open-Source & Engineering Projects
 
-### 🏢 Infosys — Digital Specialist Engineer (AI & Integration)
+### [EmbedRoute (`v3.0.0`)](https://github.com/Priyanshu-Aggarwal8/EmbedRoute) — Hardware-Agnostic GPU Transformer Inference & Semantic Routing Server
+> Pure **Rust + WGSL (`wgpu`)** inference gateway targeting NVIDIA, AMD, Apple Silicon, Intel, DX12, and CPU Lavapipe Vulkan without CUDA lock-in or Python runtimes.
 
-**Aug 2025 – Present | Hyderabad, India**
+- Built `25` cross-compiled **WGSL compute shaders** validated via `naga` across **SPIR-V, MSL, and HLSL** with strict CPU differential parity (`<= 1e-4` `f32` tolerance).
+- Implemented **Grouped-Query Attention (`GQA`)**, ragged `cu_seqlens` varlen FlashAttention, **vLLM-style `PagedAttention`** (`reshape_and_cache.wgsl` + `PagedBlockAllocator::fork_prefix`), and `F32` / `F16` / hardware `SHADER_F16` / `I8` (`4x`) / group-wise **`I4` (`8x`)** linear kernels.
+- Exposed OpenAI-compatible HTTP (`axum`: `/v1/embeddings`, `/v1/rerank`, `/v1/route`, `/v1/chat/completions` SSE, hot `/v1/models/load`) + HTTP/2 gRPC (`tonic`: binary Protobuf & streaming `EmbedStream`) with Prometheus metrics and async **OTLP** tracing.
+- Verified `31.8x` speedup (`17.53 ms` vs `556.57 ms` CPU on `768`-dim `6L` `I8Packed`), `6.82x` faster lookup via spherical K-Means `IVF` (`4,096` utterances), and automated cross-platform GitHub Release binaries (Linux/macOS/Windows).
 
-- 🤖 Engineered an AI automation platform for **SAP CPI iFlow and workflow creation**, reducing development and configuration effort by **50%**.
-- 🧠 Architected production-grade **Agentic AI systems using Google ADK, FastAPI, Python AsyncIO, and custom tool-calling agents**.
-- ⚙️ Designed scalable REST APIs following **Clean Architecture**, using Redis caching and connection-pooled PostgreSQL databases.
-- 🚀 Implemented **CI/CD pipelines, automated dependency handling, reasoning memory layers, and observability tooling** for cloud deployments.
-- ☁️ Worked with **AWS and Kubernetes** to support scalable enterprise AI deployments.
+### Mnemos — Multi-Agent Enterprise AI Orchestration Platform
+- Distributed workflow execution built with **Google ADK, Python AsyncIO, and FastAPI**.
+- Hierarchical **Planner, Executor, Verifier & Retrieval** agents backed by hybrid RAG pipelines, contextual memory, and Redis semantic caching.
 
-### 📊 AiRo Digital Labs — Data Engineer Intern
+### [Industrial IQ](https://github.com/Priyanshu-Aggarwal8/industrial-iq) — Dealership Performance Intelligence & Analytics Platform
+- Full-stack operational analytics platform engineered with **TypeScript** for structured KPI visibility and business decision support.
 
-**Oct 2024 – Mar 2025 | Gurugram, India**
+### FoodVision — Vision Transformer Image Classification
+- PyTorch + Vision Transformer (**ViT**) computer vision pipeline reaching **96% classification accuracy** with Hugging Face model tooling.
 
-- 🔄 Built scalable **ETL/ELT pipelines using Azure Data Factory and Python** for automated ingestion, schema validation, and transformation.
-- 📈 Developed interactive **Power BI executive dashboards** for healthcare KPI analytics.
-- 🤖 Integrated AI-assisted reporting workflows to improve data-driven business decision-making.
-
----
-
-## 🧠 Featured Projects
-
-### 🔥 Mnemos — Multi-Agent Enterprise AI Orchestration Platform
-
-A distributed multi-agent platform designed for autonomous enterprise workflow execution.
-
-- 🧩 Built using **Google ADK, Python AsyncIO, and FastAPI**
-- 🤖 Implemented hierarchical **Planner, Executor, Verifier & Retrieval agents**
-- 🔍 Developed **Hybrid RAG pipelines** using vector databases
-- 🧠 Added contextual memory layers for reliable agent execution
-- ⚡ Integrated **Redis caching** for sub-second semantic retrieval
-
-### 🍕 FoodVision — Deep Learning Computer Vision
-
-A computer vision classification system built with PyTorch and Vision Transformers.
-
-- 🧠 Engineered a **Vision Transformer-based classification pipeline**
-- 🎯 Achieved **96% classification accuracy**
-- 🔬 Built the project using **PyTorch and deep learning techniques**
-- 🤗 Integrated with the Hugging Face ecosystem
-
-### ⚙️ Smart Task Automation
-
-An asynchronous task automation system built around Spring Boot and RabbitMQ.
-
-- 🚀 Built asynchronous microservices using **Spring Boot & RabbitMQ**
-- 🤖 Integrated **Hugging Face NLP APIs**
-- ⏰ Implemented scheduled task generation and automation
+### Smart Task Automation
+- Asynchronous microservices using **Spring Boot & RabbitMQ** integrated with Hugging Face NLP pipelines for automated scheduling.
 
 ---
 
-## 🎓 Certifications
+## Tech Stack
 
-- 🧠 **Claude Certified Architect Foundations**
-- 🤖 **Google Enterprise Agent Development Badge — Google ADK Master**
-- ☁️ **AWS Certified Cloud Practitioner**
-- ☁️ **Microsoft Certified: Azure Fundamentals (AZ-900)**
-- 🤖 **Infosys Certified Machine Learning Engineer**
-- 🔥 **Deep Learning with PyTorch**
-
----
-
-## 🎓 Education
-
-**Inderprastha Engineering College**
-
-🎓 B.Tech in Computer Science & Engineering  
-📊 CGPA: **7.7 / 10**  
-📍 Ghaziabad, India  
-📅 Graduated: **August 2025**
+| Domain | Technologies |
+| --- | --- |
+| **Systems & GPU Compute** | Rust, `wgpu`, WGSL (`Vulkan` / `Metal` / `DX12`), `naga`, `Safetensors`, `PagedAttention`, `INT4`/`INT8` Quantization |
+| **AI & Agentic Frameworks** | Google ADK, PyTorch, LangChain, Multi-Agent Systems, Hybrid RAG, Hugging Face |
+| **Backend & APIs** | Python, FastAPI, AsyncIO, Django, Axum, Tonic (gRPC / Protobuf), Spring Boot, TypeScript, C++, SQL |
+| **Cloud, Data & Integration** | AWS, Azure (ADF), Docker, Kubernetes, Helm, Redis, PostgreSQL, MySQL, MongoDB, RabbitMQ, SAP CPI |
 
 ---
 
-## 🌱 Interests & Ongoing Learning
+## Experience & Education
 
-- 🤖 **Agentic AI & Multi-Agent Systems** — Building autonomous systems capable of reasoning, planning, tool usage, and workflow execution.
-- 🧠 **LLM Engineering** — Exploring RAG, contextual memory, orchestration, and reliable AI systems.
-- ⚙️ **Backend Architecture** — Designing scalable microservices with clean architecture and high-throughput APIs.
-- ☁️ **Cloud-Native Engineering** — Deepening expertise in Kubernetes, AWS, Azure, CI/CD, and distributed systems.
-- 🔗 **Enterprise AI Automation** — Applying AI to real-world enterprise workflows and integration problems.
+### Infosys — Digital Specialist Engineer (AI & Integration) *(Aug 2025 – Present | Hyderabad, India)*
+- Engineered an AI automation platform for **SAP CPI iFlow and workflow creation**, cutting development and configuration effort by **50%**.
+- Architected production **Agentic AI** services using Google ADK, FastAPI, AsyncIO, Clean Architecture, Redis caching, and PostgreSQL.
+- Built CI/CD pipelines, telemetry/observability layers, and Kubernetes/AWS deployment workflows.
 
----
+### AiRo Digital Labs — Data Engineer Intern *(Oct 2024 – Mar 2025 | Gurugram, India)*
+- Built ETL/ELT pipelines with **Azure Data Factory & Python** alongside interactive Power BI executive dashboards and AI-assisted reporting.
 
-## 📫 Let’s Connect!
-
-Feel free to reach out if you're interested in **AI engineering, Agentic AI, backend systems, cloud architecture, or building something interesting together!**
-
-- 💼 [LinkedIn](https://www.linkedin.com/in/priyanshu-aggarwal-72063124a/)
-- 💻 [GitHub](https://github.com/Priyanshu-Aggarwal8)
-- 🧩 [LeetCode](https://leetcode.com/u/priyanshu_aggarwal8/)
-
----
-
-🌟 *"Driven by curiosity, engineering, and the pursuit of intelligent systems."* 🌟
-
-**Building systems that don't just execute workflows — they understand them.**
+### Certifications & Education
+- **Certifications:** Claude Certified Architect Foundations · Google Enterprise Agent Development Badge (Google ADK Master) · AWS Certified Cloud Practitioner · Microsoft Certified: Azure Fundamentals (AZ-900) · Infosys Certified ML Engineer · Deep Learning with PyTorch
+- **Inderprastha Engineering College** — B.Tech in Computer Science & Engineering (`CGPA: 7.7 / 10`, Graduated Aug 2025)
